@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Jobovići · кабинет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --navy:#1B2733; --navy-2:#22303F; --navy-3:#2B3B4C;
+  --amber:#D69420; --amber-ink:#9A660C; --amber-soft:#F6E7C7;
+  --teal:#2FB3A9; --teal-ink:#1A7A73; --teal-soft:#D6F0EC;
+  --bg:#F2F4F1; --paper:#FFFFFF; --paper-2:#E9EDEA;
+  --ink:#15202B; --ink-2:#3E4C58; --muted:#6A7783; --line:#D3DAD6;
+  --win:#2E8B57; --loss:#C0392B; --draw:#7F8C8D;
+  --shadow:0 10px 30px rgba(21,32,43,.10);
+  --display:"Oswald","Arial Narrow",Impact,sans-serif;
+  --body:"Golos Text","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --grid:rgba(21,32,43,.08);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111922; --paper:#1B2733; --paper-2:#22303F; --ink:#EEF2F4; --ink-2:#C6CFD6; --muted:#8C99A5; --line:#33434F;
+  --amber-ink:#E9B24B; --amber-soft:#3A2E14; --teal-ink:#5FD1C7; --teal-soft:#153D3A; --shadow:0 10px 30px rgba(0,0,0,.35); --grid:rgba(238,242,244,.09);
+}}
+:root[data-theme="dark"]{
+  --bg:#111922; --paper:#1B2733; --paper-2:#22303F; --ink:#EEF2F4; --ink-2:#C6CFD6; --muted:#8C99A5; --line:#33434F;
+  --amber-ink:#E9B24B; --amber-soft:#3A2E14; --teal-ink:#5FD1C7; --teal-soft:#153D3A; --shadow:0 10px 30px rgba(0,0,0,.35); --grid:rgba(238,242,244,.09);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-ink)}
+button{font:inherit}
+.top{background:var(--navy);color:#F4F6F4;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:10px 18px;max-width:1120px;margin:0 auto}
+.top img{width:34px;height:34px;border-radius:8px;background:#fff}
+.top .brand{font-family:var(--display);font-size:20px;letter-spacing:.03em;text-transform:uppercase}
+.top .brand span{color:var(--amber)}
+.top .season{font-size:12px;color:#AFBAC4;margin-left:2px}
+.top .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 12px 5px 6px;font-size:13px;color:#F4F6F4}
+.chip .av{width:24px;height:24px;border-radius:50%;background:var(--amber);color:#1B2733;font:600 11px var(--display);display:grid;place-items:center}
+.ib{background:transparent;border:1px solid rgba(255,255,255,.2);color:#F4F6F4;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+.ib:hover{background:rgba(255,255,255,.08)}
+main{max-width:1120px;margin:0 auto;padding:22px 18px 80px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{background:var(--paper);border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber-ink);margin:0 0 6px}
+h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;margin:0 0 4px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:24px;margin:0 0 12px;text-wrap:balance}
+h3{font-family:var(--display);font-weight:500;font-size:18px;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.sec{margin:0 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 22px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center}
+.kpi b{display:block;font:600 34px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi b.amber{color:var(--amber-ink)}
+.kpi b.teal{color:var(--teal-ink)}
+.kpi b.medal{font-size:22px;white-space:nowrap;letter-spacing:.02em}
+.kpi small{display:block;color:var(--muted);font-size:12px;margin-top:6px;line-height:1.3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}.kpi b{font-size:28px}h1{font-size:28px}}
+.chart{position:relative;height:260px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr.me td{background:var(--amber-soft)}
+td.num,th.num{text-align:right}
+.tw{overflow-x:auto;margin:0 -8px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:500;background:var(--paper-2);color:var(--ink-2)}
+.pill.win{background:#DDF1E5;color:#1E6A3F}.pill.loss{background:#F6DAD6;color:#8E261B}.pill.draw{background:var(--paper-2)}
+.pill.ok{background:var(--teal-soft);color:var(--teal-ink)}
+.medal{font-size:16px}
+.bar{height:8px;background:var(--paper-2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:99px}
+.quote{border-left:3px solid var(--amber);padding:6px 14px;margin:8px 0 0;color:var(--ink-2);background:var(--paper-2);border-radius:0 10px 10px 0}
+.note{font-size:13px;color:var(--muted)}
+.warn{background:var(--amber-soft);color:var(--amber-ink);border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 16px}
+.demo{display:inline-block;background:var(--amber);color:#1B2733;font:600 11px var(--mono);letter-spacing:.1em;border-radius:6px;padding:3px 8px;text-transform:uppercase;vertical-align:middle}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+input[type=number]{width:74px;text-align:center}
+textarea{min-height:60px;resize:vertical}
+label.f{display:block;font-size:13px;color:var(--muted);margin:0 0 4px}
+.fr{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:0 0 12px}
+.btn{background:rgba(214,148,32,.14);color:var(--amber-ink);border:1px solid rgba(214,148,32,.45);border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer}
+.btn:hover{background:rgba(214,148,32,.24)}
+.btn.teal{background:rgba(47,179,169,.14);color:var(--teal-ink);border-color:rgba(47,179,169,.45)}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.login{max-width:520px;margin:40px auto}
+.login .logo{width:84px;height:84px;border-radius:18px;background:#fff;display:block;margin:0 auto 12px}
+.login h1{text-align:center}
+.login p{text-align:center}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.plist button{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;text-align:left;color:var(--ink)}
+.plist button:hover{border-color:var(--amber)}
+.plist small{display:block;color:var(--muted);font-size:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:var(--shadow);opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.att{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.att label{display:flex;gap:8px;align-items:center;background:var(--paper-2);border-radius:10px;padding:8px 10px;cursor:pointer}
+.att input{width:auto}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img id="logo" alt="Jobovići"><div><div class="brand">Jobo<span>vići</span></div><div class="season" id="seasonLbl"></div></div>
+  <div class="sp"></div>
+  <span class="chip" id="userChip" hidden><span class="av" id="userAv"></span><span id="userName"></span></span>
+  <button class="ib" id="themeBtn" title="Тема">◐</button>
+  <button class="ib" id="logoutBtn" hidden>Выйти</button>
+</div></header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script id="snapshot" type="application/json">__SNAPSHOT__</script>
+<script>
+/* ===================== данные и состояние ===================== */
+const SNAP = JSON.parse(document.getElementById('snapshot').textContent);
+const LS = { token:'jk_token', api:'jk_api', demo:'jk_demo', theme:'jk_theme', drafts:'jk_drafts' };
+let DATA = null, ME = null, ROLE = 'guest', DEMO = false, TAB = 'player';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = v => (v === '' || v === null || v === undefined) ? null : Number(v);
+const fmt = (v, d = 1) => v === null || isNaN(v) ? '—' : Number(v).toFixed(d).replace('.', ',');
+const dRu = s => { if(!s) return ''; const [y,m,d] = String(s).slice(0,10).split('-'); return d && m ? `${d}.${m}.${y}` : s; };
+const apiUrl = () => (DATA && DATA.settings && DATA.settings.apiUrl) || localStorage.getItem(LS.api) || '';
+const botName = () => (DATA && DATA.settings && DATA.settings.botName) || SNAP.settings.botName || '';
+function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),2600); }
+
+/* ---- тема ---- */
+const root = document.documentElement;
+const savedTheme = localStorage.getItem(LS.theme); if (savedTheme) root.dataset.theme = savedTheme;
+$('#themeBtn').onclick = () => { const dark = matchMedia('(prefers-color-scheme: dark)').matches; const cur = root.dataset.theme || (dark?'dark':'light'); const nx = cur==='dark'?'light':'dark'; root.dataset.theme = nx; localStorage.setItem(LS.theme, nx); render(); };
+
+/* ---- сервер ---- */
+async function apiGet(params){ const u = new URL(apiUrl()); Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v)); const r = await fetch(u, {redirect:'follow'}); return r.json(); }
+async function apiPost(body){ const r = await fetch(apiUrl(), {method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body)}); return r.json(); }
+
+async function load(){
+  const token = localStorage.getItem(LS.token);
+  if (apiUrl() && token){
+    try { const d = await apiGet({token}); if (d.ok){ DATA = d; ME = d.me; ROLE = d.role; DEMO = false; return; } } catch(e){ console.warn(e); }
+    localStorage.removeItem(LS.token);
+  }
+  const demo = localStorage.getItem(LS.demo);
+  if (demo){ const p = SNAP.players.find(p=>p.id===demo); if (p){ DATA = JSON.parse(JSON.stringify(SNAP)); applyDrafts(DATA); ME = p.id; ROLE = p['Роль'] || 'player'; DEMO = true; return; } }
+  DATA = null; ME = null; ROLE = 'guest';
+}
+/* черновики без сервера: лежат в этом браузере */
+function drafts(){ try { return JSON.parse(localStorage.getItem(LS.drafts)||'{"ratings":[],"events":[],"matches":[],"players":{},"settings":{}}'); } catch(e){ return {ratings:[],events:[],matches:[],players:{},settings:{}}; } }
+function saveDrafts(d){ localStorage.setItem(LS.drafts, JSON.stringify(d)); }
+function upsert(arr, keys, obj){ const i = arr.findIndex(r => keys.every(k => String(r[k])===String(obj[k]))); if (i>=0) Object.assign(arr[i], obj); else arr.push(obj); }
+function applyDrafts(D){ const d = drafts(); d.matches.forEach(m=>upsert(D.matches,['Код'],m)); d.ratings.forEach(r=>upsert(D.ratings,['Матч','Игрок'],r)); d.events.forEach(e=>upsert(D.events,['Дата','Тип','Игрок'],e)); Object.entries(d.players).forEach(([id,p])=>upsert(D.players,['id'],Object.assign({id},p))); Object.assign(D.settings, d.settings); }
+async function write(action, payload, local){
+  if (apiUrl() && !DEMO){ const r = await apiPost(Object.assign({action, token: localStorage.getItem(LS.token)}, payload)); if (!r.ok) throw new Error(r.error||'Ошибка сервера'); return r; }
+  const d = drafts(); local(d); saveDrafts(d); return {ok:true, draft:true};
+}
+
+/* ===================== расчёты ===================== */
+const P = id => DATA.players.find(p=>p.id===id) || {id, 'Имя': id};
+const nameOf = id => P(id)['Имя'] || id;
+const initials = n => String(n||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const resClass = r => r==='Победа'?'win':r==='Поражение'?'loss':'draw';
+function closedMatches(){ return DATA.matches.filter(m=>m['Статус']==='Закрыт').sort((a,b)=>String(a['Дата']).localeCompare(String(b['Дата']))); }
+function matchOf(code){ return DATA.matches.find(m=>m['Код']===code) || {}; }
+function seasonTable(){
+  const closed = new Set(closedMatches().map(m=>m['Код']));
+  const rows = DATA.players.filter(p=>p['Роль']!=='coach').map(p=>{
+    const rs = DATA.ratings.filter(r=>r['Игрок']===p.id && closed.has(r['Матч']));
+    const g = k => rs.reduce((s,r)=>s+(num(r[k])||0),0);
+    const rated = rs.filter(r=>num(r['Общая'])!==null);
+    return { id:p.id, name:p['Имя'], points:g('Очки'), m1:rs.filter(r=>num(r['Место'])===1).length, m2:rs.filter(r=>num(r['Место'])===2).length, m3:rs.filter(r=>num(r['Место'])===3).length,
+      matches: rs.length, avg: rated.length? rated.reduce((s,r)=>s+num(r['Общая']),0)/rated.length : null,
+      avgCoach: rated.length? rated.reduce((s,r)=>s+(num(r['Тренер'])||0),0)/rated.length : null, avgTeam: rated.length? rated.reduce((s,r)=>s+(num(r['Команда'])||0),0)/rated.length : null,
+      goals:g('Голы'), assists:g('Передачи') };
+  });
+  rows.sort((a,b)=> b.points-a.points || b.m1-a.m1 || b.m2-a.m2 || b.m3-a.m3 || (b.avg||0)-(a.avg||0) || a.name.localeCompare(b.name));
+  let place=0, prev=null; rows.forEach((r,i)=>{ const key=[r.points,r.m1,r.m2,r.m3].join('|'); if(key!==prev){place=i+1;prev=key;} r.place=place; });
+  return rows;
+}
+function engagement(id){
+  const S = DATA.settings, w = {'Тренировка':num(S.wTraining)||3,'Ретро':num(S.wRetro)||2,'Голосование':num(S.wVote)||1};
+  const snap = (DATA.engagementSnapshot||[]).find(s=>s['Игрок']===id);
+  let got=0, max=0, cnt={'Тренировка':[0,0],'Ретро':[0,0],'Голосование':[0,0]};
+  if (snap){ cnt['Тренировка']=[num(snap['Тренировки был'])||0, num(snap['Тренировок всего'])||0]; cnt['Ретро']=[num(snap['Ретро был'])||0, num(snap['Ретро всего'])||0]; cnt['Голосование']=[num(snap['Голосования был'])||0, num(snap['Голосований всего'])||0]; }
+  const asOf = snap ? String(snap['Снимок на']).slice(0,10) : '';
+  DATA.events.filter(e=>e['Игрок']===id && String(e['Дата']).slice(0,10) > asOf).forEach(e=>{ const t=e['Тип']; if(!cnt[t]) cnt[t]=[0,0]; cnt[t][1]++; if(e['Статус']==='Был') cnt[t][0]++; });
+  Object.entries(cnt).forEach(([t,[a,b]])=>{ got+=a*(w[t]||1); max+=b*(w[t]||1); });
+  return { pct: max? Math.round(100*got/max) : null, got, max, cnt };
+}
+function engagementRank(id){ const all = DATA.players.filter(p=>p['Роль']!=='coach').map(p=>({id:p.id, pct:engagement(p.id).pct||0})).sort((a,b)=>b.pct-a.pct); return { place: all.findIndex(a=>a.id===id)+1, of: all.length }; }
+
+/* ===================== экраны ===================== */
+function render(){
+  $('#seasonLbl').textContent = (DATA && DATA.settings.season) || SNAP.settings.season || '';
+  const chip = $('#userChip'), out = $('#logoutBtn');
+  if (!DATA){ chip.hidden = true; out.hidden = true; return renderLogin(); }
+  chip.hidden = false; out.hidden = false; $('#userAv').textContent = initials(nameOf(ME)); $('#userName').textContent = nameOf(ME) + (DEMO? ' · демо':'');
+  const tabs = [['player','Мой кабинет']]; if (ROLE==='coach'||ROLE==='admin') tabs.push(['coach','Тренер']); if (ROLE==='admin') tabs.push(['admin','Админ']);
+  if (!tabs.some(t=>t[0]===TAB)) TAB = 'player';
+  let h = tabs.length>1 ? `<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${TAB===k}" data-tab="${k}">${l}</button>`).join('')}</div>` : '';
+  if (DEMO) h += `<div class="warn"><span class="demo">Демо</span>&nbsp; Данные — копия таблиц на ${dRu(SNAP.generatedAt)}. Сервер не подключён: записи сохраняются только в этом браузере. Как подключить — во вкладке «Админ».</div>`;
+  h += TAB==='player' ? viewPlayer(ME) : TAB==='coach' ? viewCoach() : viewAdmin();
+  $('#app').innerHTML = h;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab; render();});
+  if (TAB==='player') drawPlayerCharts(ME);
+  bind();
+}
+
+function renderLogin(){
+  const bot = botName();
+  $('#app').innerHTML = `<div class="login card">
+    <img class="logo" src="${$('#logo').src}" alt="">
+    <p class="eyebrow" style="text-align:center">Jobovići · кабинет игрока</p>
+    <h1>Твои оценки, матчи и вовлечённость</h1>
+    <p class="sub">Оценки после каждого матча, комментарий тренера, место в Jobović of the Season, тренировки и ретро.</p>
+    <div id="tgw" style="display:flex;justify-content:center;min-height:44px"></div>
+    ${bot ? '' : `<p class="note" style="text-align:center">Вход через Telegram появится, когда менеджер подключит бота. Пока можно посмотреть кабинет в демо-режиме.</p>`}
+    <p class="note" style="text-align:center;margin-top:18px">Посмотреть как</p>
+    <div class="plist">${SNAP.players.map(p=>`<button data-demo="${p.id}">${esc(p['Имя'])}<small>${esc(p['Роль в команде'] || p['Позиция'] || 'игрок')}${p['Роль']==='admin'?' · админ':''}</small></button>`).join('')}</div>
+  </div>`;
+  document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=async()=>{ localStorage.setItem(LS.demo,b.dataset.demo); await load(); render(); });
+  if (bot){ const s=document.createElement('script'); s.src='https://telegram.org/js/telegram-widget.js?22'; s.async=true; s.setAttribute('data-telegram-login',bot); s.setAttribute('data-size','large'); s.setAttribute('data-radius','10'); s.setAttribute('data-onauth','onTelegramAuth(user)'); s.setAttribute('data-request-access',''); $('#tgw').appendChild(s); }
+}
+window.onTelegramAuth = async function(user){
+  if (!apiUrl()){ toast('Адрес сервера не задан'); return; }
+  try { const r = await apiPost({action:'login', auth:user}); if(!r.ok) throw new Error(r.error); localStorage.setItem(LS.token, r.token); localStorage.removeItem(LS.demo); await load(); render(); toast('Привет, '+nameOf(ME)+'!'); }
+  catch(e){ toast(e.message); }
+};
+$('#logoutBtn').onclick = async()=>{ localStorage.removeItem(LS.token); localStorage.removeItem(LS.demo); await load(); render(); };
+
+/* ---------- кабинет игрока ---------- */
+function viewPlayer(id){
+  const p = P(id), isCoach = p['Роль']==='coach';
+  const st = seasonTable(), me = st.find(r=>r.id===id);
+  const rs = DATA.ratings.filter(r=>r['Игрок']===id).map(r=>Object.assign({}, r, matchOf(r['Матч']))).sort((a,b)=>String(b['Дата']).localeCompare(String(a['Дата'])));
+  const eng = engagement(id), rank = engagementRank(id);
+  const open = DATA.matches.filter(m=>m['Статус']!=='Закрыт');
+  const bar = v => `<div class="bar"><i style="width:${v||0}%"></i></div>`;
+  let h = `<div class="sec"><p class="eyebrow">${esc(p['Роль в команде'] || (isCoach?'тренер':'игрок'))}${p['Номер']?` · №${p['Номер']}`:''}</p>
+    <h1>${esc(p['Имя'])}</h1><p class="sub">${esc([p['Позиция'], p['Возраст']?p['Возраст']+' лет':'' , p['Город']].filter(Boolean).join(' · '))}</p></div>`;
+  if (isCoach) return h + `<div class="card">Тренерские инструменты — во вкладке «Тренер».</div>` + viewSeason(null);
+  h += `<div class="kpis">
+    <div class="kpi"><b class="amber" data-count="${me&&me.avg!==null?me.avg:''}" data-dec="2">${fmt(me&&me.avg,2)}</b><small>средняя общая оценка<br>(команда 60 % + тренер 40 %)</small></div>
+    <div class="kpi"><b>${me?me.place:'—'}<span style="font-size:16px;color:var(--muted)"> / ${st.length}</span></b><small>место в Jobović of the Season</small></div>
+    <div class="kpi"><b data-count="${me?me.points:0}">${me?me.points:0}</b><small>очков сезона</small></div>
+    <div class="kpi"><b class="medal">${me? `${me.m1}🥇 ${me.m2}🥈 ${me.m3}🥉` : '—'}</b><small>медали за матчи</small></div>
+    <div class="kpi"><b>${me?me.goals:0}<span style="color:var(--muted)"> + </span>${me?me.assists:0}</b><small>голы + передачи</small></div>
+    <div class="kpi"><b class="teal">${eng.pct===null?'—':eng.pct+' %'}</b><small>вовлечённость · место ${rank.place} из ${rank.of}</small></div>
+  </div>`;
+  h += `<div class="two sec">
+    <div class="card"><h3>Оценки по матчам</h3><div class="chart"><canvas id="chRatings"></canvas></div><p class="note">Шкала 0–10. Общая = 60 % команда + 40 % тренер. Команда — среднее голосов партнёров, без имён.</p></div>
+    <div class="card"><h3>Вовлечённость</h3>
+      ${['Тренировка','Ретро','Голосование'].map(t=>{const [a,b]=eng.cnt[t]||[0,0]; return `<div style="margin:0 0 10px"><div class="row" style="justify-content:space-between"><span>${t==='Тренировка'?'Тренировки':t==='Ретро'?'Ретро':'Голосования'}</span><b>${a} из ${b}</b></div>${bar(b?100*a/b:0)}</div>`;}).join('')}
+      <p class="note">Баллы: ${eng.got} из ${eng.max}. Тренировка — 3, ретро — 2, голосование — 1. Учитывается при выборе состава.</p>
+      <div class="chart" style="height:150px;margin-top:8px"><canvas id="chEng"></canvas></div>
+    </div></div>`;
+  if (open.length){
+    open.forEach(m=>{ const mine = DATA.ratings.find(r=>r['Матч']===m['Код'] && r['Игрок']===id); const selfv = mine && num(mine['Самооценка']);
+      h += `<div class="card sec"><h3>Самооценка · ${esc(m['Соперник'])} · ${dRu(m['Дата'])}</h3><p class="note">Матч ещё открыт. Поставь себе оценку 0–10: её увидишь только ты и тренер. Потом сравнишь с оценкой команды.</p>
+      <div class="row"><input type="number" min="0" max="10" step="0.5" id="self-${esc(m['Код'])}" value="${selfv??''}"><button class="btn" data-self="${esc(m['Код'])}">Сохранить</button>${selfv!==null&&selfv!==undefined?`<span class="pill ok">Сохранено: ${fmt(selfv)}</span>`:''}</div></div>`; });
+  }
+  h += `<div class="card sec"><h3>Мои матчи</h3>`;
+  if (!rs.length) h += `<p class="note">Пока нет оценённых матчей.</p>`;
+  else h += `<div class="tw"><table><thead><tr><th>Дата</th><th>Соперник</th><th>Итог</th><th class="num">Я</th><th class="num">Команда</th><th class="num">Тренер</th><th class="num">Общая</th><th class="num">Место</th><th class="num">Очки</th><th class="num">Г + П</th></tr></thead><tbody>` +
+    rs.map(r=>{ const self=num(r['Самооценка']), team=num(r['Команда']); return `<tr><td>${dRu(r['Дата'])}</td><td>${esc(r['Соперник'])} <span class="note">${esc(r['Счёт']||'')}</span></td><td><span class="pill ${resClass(r['Результат'])}">${esc(r['Результат']||'')}</span></td><td class="num">${fmt(self)}${self!==null&&team!==null?`<div class="note">${self-team>0?'+':''}${fmt(self-team)} к команде</div>`:''}</td><td class="num">${fmt(team)}</td><td class="num">${fmt(num(r['Тренер']))}</td><td class="num"><b>${fmt(num(r['Общая']))}</b></td><td class="num">${r['Место']||'—'} ${num(r['Место'])===1?'🥇':num(r['Место'])===2?'🥈':num(r['Место'])===3?'🥉':''}</td><td class="num">${r['Очки']||0}</td><td class="num">${r['Голы']||0} + ${r['Передачи']||0}</td></tr>${r['Комментарий тренера']?`<tr><td colspan="10" style="padding-top:0"><div class="quote"><b>Тренер:</b> ${esc(r['Комментарий тренера'])}</div></td></tr>`:''}`; }).join('') + `</tbody></table></div>`;
+  h += `</div>`;
+  const ev = DATA.events.filter(e=>e['Игрок']===id).sort((a,b)=>String(b['Дата']).localeCompare(String(a['Дата'])));
+  if (ev.length) h += `<div class="card sec"><h3>Тренировки, ретро, голосования</h3><div class="tw"><table><thead><tr><th>Дата</th><th>Что</th><th>Описание</th><th>Статус</th></tr></thead><tbody>${ev.map(e=>`<tr><td>${dRu(e['Дата'])}</td><td>${esc(e['Тип'])}</td><td>${esc(e['Описание'])}</td><td><span class="pill ${e['Статус']==='Был'?'ok':''}">${esc(e['Статус'])}</span></td></tr>`).join('')}</tbody></table></div></div>`;
+  return h + viewSeason(id);
+}
+function viewSeason(meId){
+  const st = seasonTable();
+  return `<div class="card sec"><h3>Jobović of the Season</h3><p class="note">Очки: 1-е место в матче — 3, 2-е — 2, 3-е — 1, умножить на результат (ничья ×3). Ниже — средние оценки и голы за сезон.</p>
+  <div class="tw"><table><thead><tr><th>#</th><th>Игрок</th><th class="num">Очки</th><th>Медали</th><th class="num">Матчей</th><th class="num">Общая</th><th class="num">Тренер</th><th class="num">Команда</th><th class="num">Г + П</th><th class="num">Вовл.</th></tr></thead><tbody>${st.map(r=>`<tr class="${r.id===meId?'me':''}"><td>${r.place}</td><td>${esc(r.name)}</td><td class="num"><b>${r.points}</b></td><td><span class="medal">${'🥇'.repeat(r.m1)}${'🥈'.repeat(r.m2)}${'🥉'.repeat(r.m3)}</span></td><td class="num">${r.matches}</td><td class="num">${fmt(r.avg,2)}</td><td class="num">${fmt(r.avgCoach)}</td><td class="num">${fmt(r.avgTeam,2)}</td><td class="num">${r.goals} + ${r.assists}</td><td class="num">${(()=>{const e=engagement(r.id).pct;return e===null?'—':e+' %';})()}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+let charts = [];
+function drawPlayerCharts(id){
+  charts.forEach(c=>c.destroy()); charts=[];
+  if (!window.Chart) return;
+  const css = k => getComputedStyle(root).getPropertyValue(k).trim();
+  Chart.defaults.color = css('--muted'); Chart.defaults.font.family = css('--body'); Chart.defaults.borderColor = css('--grid');
+  const rs = DATA.ratings.filter(r=>r['Игрок']===id).map(r=>Object.assign({}, r, matchOf(r['Матч']))).filter(r=>r['Дата']).sort((a,b)=>String(a['Дата']).localeCompare(String(b['Дата'])));
+  const c1 = $('#chRatings');
+  if (c1){
+    const labels = rs.map(r=>`${r['Соперник']} · ${dRu(r['Дата']).slice(0,5)}`);
+    const ds = [
+      {label:'Общая', data:rs.map(r=>num(r['Общая'])), borderColor:css('--amber'), backgroundColor:css('--amber'), borderWidth:3, tension:.3, pointRadius:5},
+      {label:'Команда', data:rs.map(r=>num(r['Команда'])), borderColor:css('--teal'), backgroundColor:css('--teal'), borderWidth:2, tension:.3, pointRadius:4},
+      {label:'Тренер', data:rs.map(r=>num(r['Тренер'])), borderColor:css('--ink-2'), backgroundColor:css('--ink-2'), borderWidth:2, borderDash:[5,4], tension:.3, pointRadius:4}];
+    if (rs.some(r=>num(r['Самооценка'])!==null)) ds.push({label:'Я', data:rs.map(r=>num(r['Самооценка'])), borderColor:css('--loss'), backgroundColor:css('--loss'), borderWidth:2, tension:.3, pointRadius:4, pointStyle:'rectRot'});
+    charts.push(new Chart(c1, {type:'line', data:{labels, datasets:ds}, options:{responsive:true, maintainAspectRatio:false, scales:{y:{min:0,max:10,ticks:{stepSize:2}}}, plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8}}}}}));
+  }
+  const c2 = $('#chEng');
+  if (c2){
+    const me = engagement(id).pct||0;
+    const all = DATA.players.filter(p=>p['Роль']!=='coach').map(p=>engagement(p.id).pct||0);
+    const avg = Math.round(all.reduce((a,b)=>a+b,0)/Math.max(1,all.length)), top = Math.max(...all);
+    charts.push(new Chart(c2, {type:'bar', data:{labels:['Я','Средняя по команде','Лучший'], datasets:[{data:[me,avg,top], backgroundColor:[css('--amber'), css('--line'), css('--teal')], borderRadius:8}]}, options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, scales:{x:{min:0,max:100,ticks:{callback:v=>v+' %'}}}, plugins:{legend:{display:false}}}}));
+  }
+  document.querySelectorAll('[data-count]').forEach(el=>{ const v=parseFloat(el.dataset.count); if(isNaN(v)||matchMedia('(prefers-reduced-motion: reduce)').matches) return; const dec=el.dataset.dec?Number(el.dataset.dec):(Number.isInteger(v)?0:1); let t0=null; const step=ts=>{ if(!t0)t0=ts; const k=Math.min(1,(ts-t0)/700); el.firstChild.nodeValue=fmt(v*(1-Math.pow(1-k,3)),dec); if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+}
+
+/* ---------- кабинет тренера ---------- */
+let COACH_MATCH = null;
+function viewCoach(){
+  const ms = [...DATA.matches].sort((a,b)=>String(b['Дата']).localeCompare(String(a['Дата'])));
+  if (!COACH_MATCH || !ms.some(m=>m['Код']===COACH_MATCH)) COACH_MATCH = (ms.find(m=>m['Статус']!=='Закрыт')||ms[0]||{})['Код'];
+  const m = matchOf(COACH_MATCH), closed = m['Статус']==='Закрыт';
+  const players = DATA.players.filter(p=>p['Роль']!=='coach' && p['Статус']!=='выпуск');
+  let h = `<div class="sec"><p class="eyebrow">Тренер</p><h1>Оценки и состав</h1><p class="sub">Оцени каждого по шкале 0–10 и оставь комментарий — игрок увидит его в своём кабинете. Оценку команды и число голосов вносит админ.</p></div>`;
+  h += `<div class="card sec"><div class="fr"><div><label class="f">Матч</label><select id="coachMatch">${ms.map(x=>`<option value="${esc(x['Код'])}" ${x['Код']===COACH_MATCH?'selected':''}>${dRu(x['Дата'])} · ${esc(x['Соперник'])} · ${esc(x['Результат']||'')} ${esc(x['Счёт']||'')} · ${esc(x['Статус'])}</option>`).join('')}</select></div></div>`;
+  if (!ms.length) return h + `<p class="note">Матчей пока нет — админ добавит во вкладке «Админ».</p></div>`;
+  h += `<div class="tw"><table><thead><tr><th>Игрок</th><th class="num">Тренер</th><th class="num">Команда</th><th class="num">Голы</th><th class="num">Пас</th><th>Комментарий тренера</th></tr></thead><tbody>` +
+    players.map(p=>{ const r = DATA.ratings.find(x=>x['Матч']===COACH_MATCH && x['Игрок']===p.id) || {};
+      return `<tr data-pl="${p.id}"><td><b>${esc(p['Имя'])}</b><div class="note">${esc(p['Позиция']||'')}</div></td><td class="num"><input type="number" min="0" max="10" step="0.5" class="c-coach" value="${r['Тренер']??''}"></td><td class="num">${fmt(num(r['Команда']))}<div class="note">${r['Оценок от команды']?r['Оценок от команды']+' гол.':''}</div></td><td class="num"><input type="number" min="0" class="c-goals" value="${r['Голы']??''}"></td><td class="num"><input type="number" min="0" class="c-assists" value="${r['Передачи']??''}"></td><td><textarea class="c-comment" placeholder="Что получилось, над чем работать">${esc(r['Комментарий тренера']||'')}</textarea></td></tr>`; }).join('') + `</tbody></table></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="saveCoach">Сохранить оценки</button>${closed?'<span class="pill">Матч закрыт — правки перезапишут итог</span>':'<span class="note">Игрок без оценки тренера — не играл: оставь поле пустым.</span>'}</div></div>`;
+  h += viewAttendance();
+  return h;
+}
+function viewAttendance(){
+  const keys = {}; DATA.events.forEach(e=>{ const k=`${String(e['Дата']).slice(0,10)}|${e['Тип']}`; keys[k]=keys[k]||{date:String(e['Дата']).slice(0,10), type:e['Тип'], desc:e['Описание']||'', was:new Set(), n:0}; keys[k].n++; if(e['Статус']==='Был') keys[k].was.add(e['Игрок']); if(e['Описание']) keys[k].desc=e['Описание']; });
+  const list = Object.values(keys).sort((a,b)=>b.date.localeCompare(a.date));
+  const players = DATA.players.filter(p=>p['Роль']!=='coach' && p['Статус']!=='выпуск');
+  const today = new Date().toISOString().slice(0,10);
+  let h = `<div class="card sec"><h3>Посещаемость</h3><p class="note">Отметь, кто был на тренировке, ретро или голосовал. Кого не отметил — «Пропустил». Это считается в вовлечённость.</p>
+    <div class="fr"><div><label class="f">Дата</label><input type="date" id="evDate" value="${today}"></div><div><label class="f">Что</label><select id="evType"><option>Тренировка</option><option>Ретро</option><option>Голосование</option></select></div><div><label class="f">Описание</label><input id="evDesc" placeholder="Ada, четверг / vs LAV-2"></div></div>
+    <div class="att" id="evList">${players.map(p=>`<label><input type="checkbox" value="${p.id}"> ${esc(p['Имя'])}</label>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn teal" id="saveEv">Сохранить посещаемость</button><button class="btn ghost" id="evAll">Отметить всех</button></div>`;
+  if (list.length) h += `<h3 style="margin-top:20px">Прошлые события</h3><div class="tw"><table><thead><tr><th>Дата</th><th>Что</th><th>Описание</th><th class="num">Были</th></tr></thead><tbody>${list.slice(0,20).map(e=>`<tr><td>${dRu(e.date)}</td><td>${esc(e.type)}</td><td>${esc(e.desc)}</td><td class="num">${e.was.size} из ${e.n}</td></tr>`).join('')}</tbody></table></div><p class="note">До 25.12.2026 посещаемость хранится сводкой по игрокам (вкладка «Вовлечённость» в таблице), поэтому старые события видны не все.</p>`;
+  return h + `</div>`;
+}
+
+/* ---------- админ ---------- */
+function viewAdmin(){
+  const S = DATA.settings || {};
+  const ms = [...DATA.matches].sort((a,b)=>String(b['Дата']).localeCompare(String(a['Дата'])));
+  let h = `<div class="sec"><p class="eyebrow">Админ</p><h1>Матчи, игроки, сервер</h1><p class="sub">Здесь менеджер ведёт матчи, вносит оценку команды из голосования, закрывает матч и подключает игроков.</p></div>`;
+  /* матчи */
+  h += `<div class="card sec"><h3>Матчи</h3><div class="fr">
+    <div><label class="f">Код</label><input id="mCode" placeholder="T02"></div><div><label class="f">Дата</label><input type="date" id="mDate"></div><div><label class="f">Соперник</label><input id="mOpp"></div>
+    <div><label class="f">Результат</label><select id="mRes"><option value="">—</option><option>Победа</option><option>Ничья</option><option>Поражение</option></select></div><div><label class="f">Счёт</label><input id="mScore" placeholder="2:1"></div><div><label class="f">Турнир</label><input id="mTour" value="${esc(S.season||'')}"></div></div>
+    <div class="row"><button class="btn" id="saveMatch">Сохранить матч</button><span class="note">Тот же код — обновит существующий.</span></div>
+    ${ms.length?`<div class="tw" style="margin-top:14px"><table><thead><tr><th>Код</th><th>Дата</th><th>Соперник</th><th>Итог</th><th>Статус</th><th></th></tr></thead><tbody>${ms.map(m=>`<tr><td>${esc(m['Код'])}</td><td>${dRu(m['Дата'])}</td><td>${esc(m['Соперник'])}</td><td><span class="pill ${resClass(m['Результат'])}">${esc(m['Результат']||'—')}</span> ${esc(m['Счёт']||'')}</td><td>${esc(m['Статус']||'Открыт')}</td><td><button class="btn ghost" data-edit-match="${esc(m['Код'])}">Открыть</button></td></tr>`).join('')}</tbody></table></div>`:''}</div>`;
+  /* итоги матча */
+  const cur = matchOf(ADMIN_MATCH || (ms[0]||{})['Код']); ADMIN_MATCH = cur['Код'];
+  if (cur['Код']){
+    const players = DATA.players.filter(p=>p['Роль']!=='coach' && p['Статус']!=='выпуск');
+    h += `<div class="card sec"><h3>Итоги матча · ${esc(cur['Соперник'])} · ${dRu(cur['Дата'])}</h3><p class="note">Оценка команды — среднее из голосования (Tally или бот), число голосов — сколько человек оценили. Тренер ставит свою оценку во вкладке «Тренер». «Закрыть матч» считает общую оценку, места и очки.</p>
+    <div class="tw"><table><thead><tr><th>Игрок</th><th class="num">Команда</th><th class="num">Голосов</th><th class="num">Тренер</th><th class="num">Общая</th><th class="num">Место</th><th class="num">Очки</th></tr></thead><tbody>${players.map(p=>{const r=DATA.ratings.find(x=>x['Матч']===cur['Код']&&x['Игрок']===p.id)||{}; return `<tr data-pl="${p.id}"><td>${esc(p['Имя'])}</td><td class="num"><input type="number" min="0" max="10" step="0.01" class="a-team" value="${r['Команда']??''}"></td><td class="num"><input type="number" min="0" class="a-votes" value="${r['Оценок от команды']??''}"></td><td class="num">${fmt(num(r['Тренер']))}</td><td class="num"><b>${fmt(num(r['Общая']),2)}</b></td><td class="num">${r['Место']||'—'}</td><td class="num">${r['Очки']??'—'}</td></tr>`;}).join('')}</tbody></table></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="saveTeam">Сохранить оценки команды</button><button class="btn teal" id="closeMatch">Закрыть матч и посчитать</button>${cur['Статус']==='Закрыт'?'<span class="pill ok">Закрыт</span>':''}</div></div>`;
+  }
+  /* игроки */
+  h += `<div class="card sec"><h3>Игроки и вход</h3><p class="note">Впиши Telegram каждого (без @) — по нему кабинет узнает человека при входе. Роль: player, coach или admin.</p>
+    <div class="tw"><table><thead><tr><th>Игрок</th><th>Telegram</th><th>Роль</th><th>Роль в команде</th><th>Статус</th></tr></thead><tbody>${DATA.players.map(p=>`<tr data-pl="${p.id}"><td><b>${esc(p['Имя'])}</b><div class="note">${esc(p['Позиция']||'')}${p['Возраст']?' · '+p['Возраст']:''}</div></td><td><input class="p-tg" value="${esc(p['Telegram']||'')}" placeholder="username"></td><td><select class="p-role">${['player','coach','admin'].map(r=>`<option ${p['Роль']===r?'selected':''}>${r}</option>`).join('')}</select></td><td><input class="p-trole" value="${esc(p['Роль в команде']||'')}"></td><td><select class="p-status">${['заявка','штаб','выпуск'].map(r=>`<option ${p['Статус']===r?'selected':''}>${r}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="savePlayers">Сохранить игроков</button></div></div>`;
+  /* сервер */
+  h += `<div class="card sec"><h3>Сервер и бот</h3>
+    <div class="fr"><div><label class="f">Адрес сервера (Apps Script, …/exec)</label><input id="sApi" value="${esc(apiUrl())}" placeholder="https://script.google.com/macros/s/…/exec"></div><div><label class="f">Имя бота Telegram (без @)</label><input id="sBot" value="${esc(S.botName||'')}" placeholder="JoboviciBot"></div></div>
+    <div class="row"><button class="btn" id="saveSrv">Сохранить</button><button class="btn ghost" id="pingSrv">Проверить сервер</button><span class="note" id="pingOut"></span></div>
+    <details style="margin-top:14px"><summary>Как подключить за 5 минут</summary><ol class="note" style="line-height:1.7">
+      <li>В Telegram открой @BotFather → /newbot → имя и username бота. Потом /setdomain → выбери бота → <code>${location.host}</code>.</li>
+      <li>Открой таблицу «Jobovići — кабинет (база)» → Расширения → Apps Script → вставь файл <a href="Code.gs" target="_blank">Code.gs</a>.</li>
+      <li>Настройки проекта → Свойства скрипта → BOT_TOKEN = токен от BotFather.</li>
+      <li>Развернуть → Новое развёртывание → Веб-приложение → «От имени: я», «Доступ: все» → скопируй адрес …/exec.</li>
+      <li>Вставь адрес и имя бота сюда, нажми «Сохранить» и «Проверить сервер». Впиши Telegram игроков в списке выше.</li></ol></details></div>`;
+  return h;
+}
+let ADMIN_MATCH = null;
+
+/* ---------- обработчики ---------- */
+function bind(){
+  const on = (sel, fn) => { const el = $(sel); if (el) el.onclick = fn; };
+  document.querySelectorAll('[data-self]').forEach(b=>b.onclick=async()=>{ const code=b.dataset.self; const v=num($('#self-'+code).value); if(v===null||v<0||v>10) return toast('Оценка от 0 до 10'); try{ await write('saveSelf',{match:code,self:v}, d=>upsert(d.ratings,['Матч','Игрок'],{'Матч':code,'Игрок':ME,'Самооценка':v})); toast('Самооценка сохранена'); await load(); render(); }catch(e){toast(e.message);} });
+  const cm = $('#coachMatch'); if (cm) cm.onchange = ()=>{ COACH_MATCH = cm.value; render(); };
+  on('#saveCoach', async()=>{ const rows=[...document.querySelectorAll('#app tr[data-pl]')].filter(tr=>tr.querySelector('.c-coach')); let n=0;
+    try{ for(const tr of rows){ const id=tr.dataset.pl, c=num(tr.querySelector('.c-coach').value), g=num(tr.querySelector('.c-goals').value), a=num(tr.querySelector('.c-assists').value), cm=tr.querySelector('.c-comment').value.trim();
+        const r=DATA.ratings.find(x=>x['Матч']===COACH_MATCH&&x['Игрок']===id);
+        if (c===null && g===null && a===null && !cm && !r) continue;
+        const obj={'Матч':COACH_MATCH,'Игрок':id,'Тренер':c??'','Голы':g??'','Передачи':a??'','Комментарий тренера':cm};
+        await write('saveRating',{rating:obj}, d=>upsert(d.ratings,['Матч','Игрок'],obj)); n++; }
+      toast(`Сохранено: ${n}`); await load(); render(); }catch(e){toast(e.message);} });
+  on('#evAll', ()=>document.querySelectorAll('#evList input').forEach(i=>i.checked=true));
+  on('#saveEv', async()=>{ const date=$('#evDate').value, type=$('#evType').value, desc=$('#evDesc').value.trim(); if(!date) return toast('Укажи дату');
+    const evs=[...document.querySelectorAll('#evList input')].map(i=>({'Дата':date,'Тип':type,'Описание':desc,'Игрок':i.value,'Статус':i.checked?'Был':'Пропустил'}));
+    try{ await write('saveEvents',{events:evs}, d=>evs.forEach(e=>upsert(d.events,['Дата','Тип','Игрок'],e))); toast('Посещаемость сохранена'); await load(); render(); }catch(e){toast(e.message);} });
+  document.querySelectorAll('[data-edit-match]').forEach(b=>b.onclick=()=>{ const m=matchOf(b.dataset.editMatch); ADMIN_MATCH=m['Код']; render(); $('#mCode').value=m['Код']; $('#mDate').value=String(m['Дата']).slice(0,10); $('#mOpp').value=m['Соперник']||''; $('#mRes').value=m['Результат']||''; $('#mScore').value=m['Счёт']||''; $('#mTour').value=m['Турнир']||''; $('#mCode').scrollIntoView({behavior:'smooth',block:'center'}); });
+  on('#saveMatch', async()=>{ const code=$('#mCode').value.trim(); if(!code||!$('#mDate').value) return toast('Нужны код и дата');
+    const ex=matchOf(code); const obj={'Код':code,'Дата':$('#mDate').value,'Турнир':$('#mTour').value,'Соперник':$('#mOpp').value.trim(),'Результат':$('#mRes').value,'Счёт':$('#mScore').value.trim(),'Статус':ex['Статус']||'Открыт'};
+    try{ await write('saveMatch',{match:obj}, d=>upsert(d.matches,['Код'],obj)); toast('Матч сохранён'); ADMIN_MATCH=code; await load(); render(); }catch(e){toast(e.message);} });
+  on('#saveTeam', async()=>{ try{ for(const tr of document.querySelectorAll('#app tr[data-pl] .a-team')){ const row=tr.closest('tr'), id=row.dataset.pl, t=num(tr.value), v=num(row.querySelector('.a-votes').value); if(t===null&&v===null) continue; const obj={'Матч':ADMIN_MATCH,'Игрок':id,'Команда':t??'','Оценок от команды':v??''}; await write('saveRating',{rating:obj}, d=>upsert(d.ratings,['Матч','Игрок'],obj)); } toast('Оценки команды сохранены'); await load(); render(); }catch(e){toast(e.message);} });
+  on('#closeMatch', async()=>{ const m=matchOf(ADMIN_MATCH); if(!m['Результат']) return toast('Сначала укажи результат матча');
+    const S=DATA.settings, wT=num(S.wTeam)||0.6, wC=num(S.wCoach)||0.4, mp=String(S.medalPoints||'3,2,1').split(',').map(Number);
+    const mult={'Победа':num(S.multWin),'Ничья':num(S.multDraw),'Поражение':num(S.multLoss)}[m['Результат']]; if(mult===null||isNaN(mult)) return toast('В настройках нет множителя для «'+m['Результат']+'» (multWin / multDraw / multLoss)');
+    const rs=DATA.ratings.filter(r=>r['Матч']===ADMIN_MATCH && (num(r['Тренер'])!==null || num(r['Команда'])!==null)).map(r=>{ const t=num(r['Команда']), c=num(r['Тренер']); const total = t!==null&&c!==null ? wT*t+wC*c : (t??c); return Object.assign({}, r, {'Общая':Math.round(total*100)/100}); });
+    rs.sort((a,b)=>b['Общая']-a['Общая']); let place=0, prev=null; rs.forEach((r,i)=>{ if(r['Общая']!==prev){place=i+1;prev=r['Общая'];} r['Место']=place; r['Очки']=(mp[place-1]||0)*mult; });
+    try{ for(const r of rs){ const obj={'Матч':ADMIN_MATCH,'Игрок':r['Игрок'],'Общая':r['Общая'],'Место':r['Место'],'Очки':r['Очки']}; await write('saveRating',{rating:obj}, d=>upsert(d.ratings,['Матч','Игрок'],obj)); }
+      const mo=Object.assign({},m,{'Статус':'Закрыт'}); await write('saveMatch',{match:mo}, d=>upsert(d.matches,['Код'],mo)); toast('Матч закрыт: '+rs.slice(0,3).map(r=>nameOf(r['Игрок'])).join(', ')); await load(); render(); }catch(e){toast(e.message);} });
+  on('#savePlayers', async()=>{ try{ for(const tr of document.querySelectorAll('#app tr[data-pl] .p-tg')){ const row=tr.closest('tr'), id=row.dataset.pl, p=P(id); const obj={id,'Telegram':tr.value.trim().replace('@',''),'Роль':row.querySelector('.p-role').value,'Роль в команде':row.querySelector('.p-trole').value.trim(),'Статус':row.querySelector('.p-status').value}; if(['Telegram','Роль','Роль в команде','Статус'].every(k=>String(p[k]||'')===String(obj[k]))) continue; await write('savePlayer',{player:obj}, d=>{ d.players[id]=obj; }); } toast('Игроки сохранены'); await load(); render(); }catch(e){toast(e.message);} });
+  on('#saveSrv', async()=>{ const api=$('#sApi').value.trim(), bot=$('#sBot').value.trim().replace('@',''); if(api) localStorage.setItem(LS.api, api); else localStorage.removeItem(LS.api);
+    try{ if(api && !DEMO){ await write('saveSetting',{key:'apiUrl',value:api},()=>{}); await write('saveSetting',{key:'botName',value:bot},()=>{}); } else { const d=drafts(); d.settings.apiUrl=api; d.settings.botName=bot; saveDrafts(d); } toast('Сохранено'); await load(); render(); }catch(e){toast(e.message);} });
+  on('#pingSrv', async()=>{ const api=$('#sApi').value.trim(); if(!api) return toast('Введи адрес'); $('#pingOut').textContent='…'; try{ const u=new URL(api); u.searchParams.set('action','ping'); const r=await (await fetch(u,{redirect:'follow'})).json(); $('#pingOut').textContent = r.ok ? `Работает · ${new Date(r.now).toLocaleString('ru-RU')} · бот: ${r.bot||'не задан'}` : 'Ошибка: '+r.error; }catch(e){ $('#pingOut').textContent='Нет ответа: '+e.message; } });
+}
+
+const Q=new URLSearchParams(location.search); if(Q.get('demo')) localStorage.setItem(LS.demo,Q.get('demo')); if(Q.get('tab')) TAB=Q.get('tab');
+load().then(render);
+</script>
+</body>
+</html>
